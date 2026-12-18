@@ -4,7 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Focus — Todo List</title>
-  <style>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Styles are kept in styles.css so the page structure and presentation stay separate. -->
+  <!--
     :root { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #25213b; background: #f7f4ff; }
     * { box-sizing: border-box; }
     @keyframes pageIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
@@ -71,7 +73,7 @@
     .tip { color: #86858c; font-size: .83rem; line-height: 1.55; margin: 27px 0 0; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
     @media (max-width: 720px) { .topbar { width: min(100% - 24px, 560px); } .topbar .nav-link:not(.active) { display: none; } .nav-cta { padding: 9px 11px; } .shell { width: min(100% - 24px, 560px); padding-top: 35px; } header { display: block; } .intro { margin-top: 18px; } .layout { grid-template-columns: 1fr; } .side { order: -1; } .delete { opacity: 1; } }
-  </style>
+  -->
 </head>
 <body>
   <nav class="topbar" aria-label="Main navigation">
@@ -93,6 +95,10 @@
           <input id="taskInput" autocomplete="off" placeholder="What needs doing?" aria-label="New task" />
           <button class="add" type="submit">Add task</button>
         </form>
+        <div class="task-tools">
+          <label class="search-wrap"><span class="sr-only">Search tasks</span><input id="searchInput" type="search" placeholder="Search tasks" aria-label="Search tasks" /></label>
+          <button class="sort" id="sortTasks" type="button">Smart sort</button>
+        </div>
         <div class="toolbar">
           <div class="filters" aria-label="Task filters">
             <button class="filter active" data-filter="all" type="button">All</button>
@@ -116,12 +122,16 @@
     const STORAGE_KEY = 'focus-todos';
     let tasks = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
     let currentFilter = 'all';
+    let searchTerm = '';
     const taskList = document.querySelector('#taskList');
     const taskInput = document.querySelector('#taskInput');
 
     function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks)); }
     function render() {
-      const visible = tasks.filter(task => currentFilter === 'all' || (currentFilter === 'active' ? !task.done : task.done));
+      const visible = tasks.filter(task => {
+        const matchesFilter = currentFilter === 'all' || (currentFilter === 'active' ? !task.done : task.done);
+        return matchesFilter && task.text.toLowerCase().includes(searchTerm);
+      });
       taskList.innerHTML = visible.length ? visible.map(task => `
         <li class="task ${task.done ? 'done' : ''}" data-id="${task.id}">
           <button class="check" type="button" aria-label="Mark task ${task.done ? 'open' : 'done'}"></button>
@@ -142,6 +152,12 @@
     taskList.addEventListener('click', event => { const item = event.target.closest('.task'); if (!item) return; const id = Number(item.dataset.id); if (event.target.closest('.check')) { tasks = tasks.map(task => task.id === id ? { ...task, done: !task.done } : task); save(); render(); } if (event.target.closest('.delete')) { item.classList.add('removing'); setTimeout(() => { tasks = tasks.filter(task => task.id !== id); save(); render(); }, 220); } });
     document.querySelectorAll('.filter').forEach(button => button.addEventListener('click', () => { currentFilter = button.dataset.filter; document.querySelectorAll('.filter').forEach(item => item.classList.toggle('active', item === button)); render(); }));
     document.querySelector('#clearCompleted').addEventListener('click', () => { tasks = tasks.filter(task => !task.done); save(); render(); });
+    document.querySelector('#searchInput').addEventListener('input', event => { searchTerm = event.target.value.trim().toLowerCase(); render(); });
+    document.querySelector('#sortTasks').addEventListener('click', () => {
+      // Stable smart sort: open tasks first, while keeping each task's original order.
+      tasks = [...tasks].sort((a, b) => Number(a.done) - Number(b.done));
+      save(); render();
+    });
     render();
   </script>
 </body>
