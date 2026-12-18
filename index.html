@@ -15,6 +15,15 @@
     @keyframes shimmer { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
     body { margin: 0; min-height: 100vh; background: radial-gradient(circle at 15% 0%, #fff 0, #f7f6f2 45%, #efeee9 100%); }
     .shell { width: min(1060px, calc(100% - 40px)); margin: 0 auto; padding: 58px 0 70px; animation: pageIn .65s cubic-bezier(.2,.8,.2,1) both; }
+    .topbar { width: min(1060px, calc(100% - 40px)); margin: 0 auto; padding-top: 22px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { color: #292735; text-decoration: none; font-size: 1.05rem; font-weight: 850; letter-spacing: -.04em; display: inline-flex; align-items: center; gap: 9px; }
+    .brand-mark { width: 27px; height: 27px; display: grid; place-items: center; border-radius: 9px; color: #fff; background: #8479ec; font-size: .82rem; box-shadow: 0 5px 12px rgba(132,121,236,.25); }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-link { color: #8b8992; text-decoration: none; border-radius: 10px; padding: 9px 12px; font-size: .85rem; font-weight: 700; transition: color .2s, background .2s, transform .2s; }
+    .nav-link:hover, .nav-link.active { color: #6559d1; background: #eeecff; }
+    .nav-link:hover, .nav-cta:hover { transform: translateY(-1px); }
+    .nav-cta { color: #fff; background: #292735; border-radius: 10px; padding: 10px 14px; text-decoration: none; font-size: .82rem; font-weight: 750; transition: background .2s, transform .2s; }
+    .nav-cta:hover { background: #8479ec; }
     header { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 34px; }
     .eyebrow { color: #8277e8; font-size: .75rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; margin: 0 0 10px; }
     h1 { font-size: clamp(2.4rem, 7vw, 4.8rem); letter-spacing: -.075em; line-height: .9; margin: 0; }
@@ -60,17 +69,25 @@
     .stat span { color: #8c8b94; font-size: .78rem; }
     .tip { color: #86858c; font-size: .83rem; line-height: 1.55; margin: 27px 0 0; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
-    @media (max-width: 720px) { .shell { width: min(100% - 24px, 560px); padding-top: 35px; } header { display: block; } .intro { margin-top: 18px; } .layout { grid-template-columns: 1fr; } .side { order: -1; } .delete { opacity: 1; } }
+    @media (max-width: 720px) { .topbar { width: min(100% - 24px, 560px); } .topbar .nav-link:not(.active) { display: none; } .nav-cta { padding: 9px 11px; } .shell { width: min(100% - 24px, 560px); padding-top: 35px; } header { display: block; } .intro { margin-top: 18px; } .layout { grid-template-columns: 1fr; } .side { order: -1; } .delete { opacity: 1; } }
   </style>
 </head>
 <body>
-  <main class="shell">
+  <nav class="topbar" aria-label="Main navigation">
+    <a class="brand" href="#top" aria-label="Focus home"><span class="brand-mark">✓</span> focus</a>
+    <div class="nav-links">
+      <a class="nav-link active" href="#tasks" aria-current="page">Tasks</a>
+      <a class="nav-link" href="#progress">Progress</a>
+      <a class="nav-cta" href="#taskInput">+ New task</a>
+    </div>
+  </nav>
+  <main class="shell" id="top">
     <header>
       <div><p class="eyebrow">Daily practice</p><h1>Make it<br><em>happen.</em></h1></div>
       <p class="intro">A small, calm space for the things you want to get done today.</p>
     </header>
     <section class="layout">
-      <div class="card">
+      <div class="card" id="tasks">
         <form class="composer" id="taskForm">
           <input id="taskInput" autocomplete="off" placeholder="What needs doing?" aria-label="New task" />
           <button class="add" type="submit">Add task</button>
@@ -85,7 +102,7 @@
         </div>
         <ul id="taskList" aria-live="polite"></ul>
       </div>
-      <aside class="card side">
+      <aside class="card side" id="progress">
         <h2>Today’s progress</h2>
         <div class="progress-label"><span id="progressText">0% complete</span><span id="remainingText">0 left</span></div>
         <div class="progress-track"><div id="progressBar"></div></div>
