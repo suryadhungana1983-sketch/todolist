@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Focus — Todo List</title>
   <style>
-    :root { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #20242d; background: #f7f6f2; }
+    :root { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #25213b; background: #f7f4ff; }
     * { box-sizing: border-box; }
     @keyframes pageIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes cardIn { from { opacity: 0; transform: translateY(22px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
@@ -13,45 +13,46 @@
     @keyframes taskOut { to { opacity: 0; transform: translateX(18px); max-height: 0; min-height: 0; } }
     @keyframes checkPop { 0% { transform: scale(.7); } 70% { transform: scale(1.18); } 100% { transform: scale(1); } }
     @keyframes shimmer { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
-    body { margin: 0; min-height: 100vh; background: radial-gradient(circle at 15% 0%, #fff 0, #f7f6f2 45%, #efeee9 100%); }
+    body { margin: 0; min-height: 100vh; background: radial-gradient(circle at 8% 4%, rgba(255, 218, 236, .8), transparent 30%), radial-gradient(circle at 92% 16%, rgba(196, 236, 255, .75), transparent 30%), linear-gradient(135deg, #fffaff 0%, #f6f3ff 48%, #eefaff 100%); }
     .shell { width: min(1060px, calc(100% - 40px)); margin: 0 auto; padding: 58px 0 70px; animation: pageIn .65s cubic-bezier(.2,.8,.2,1) both; }
     .topbar { width: min(1060px, calc(100% - 40px)); margin: 0 auto; padding-top: 22px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { color: #292735; text-decoration: none; font-size: 1.05rem; font-weight: 850; letter-spacing: -.04em; display: inline-flex; align-items: center; gap: 9px; }
-    .brand-mark { width: 27px; height: 27px; display: grid; place-items: center; border-radius: 9px; color: #fff; background: #8479ec; font-size: .82rem; box-shadow: 0 5px 12px rgba(132,121,236,.25); }
+    .brand { color: #33284d; text-decoration: none; font-size: 1.05rem; font-weight: 850; letter-spacing: -.04em; display: inline-flex; align-items: center; gap: 9px; }
+    .brand-mark { width: 27px; height: 27px; display: grid; place-items: center; border-radius: 9px; color: #fff; background: linear-gradient(135deg, #ff7aa8, #8969ef); font-size: .82rem; box-shadow: 0 5px 12px rgba(137,105,239,.3); }
     .nav-links { display: flex; align-items: center; gap: 4px; }
     .nav-link { color: #8b8992; text-decoration: none; border-radius: 10px; padding: 9px 12px; font-size: .85rem; font-weight: 700; transition: color .2s, background .2s, transform .2s; }
-    .nav-link:hover, .nav-link.active { color: #6559d1; background: #eeecff; }
+    .nav-link:hover, .nav-link.active { color: #674bd0; background: rgba(255,255,255,.72); box-shadow: 0 4px 15px rgba(107, 86, 204, .1); }
     .nav-link:hover, .nav-cta:hover { transform: translateY(-1px); }
-    .nav-cta { color: #fff; background: #292735; border-radius: 10px; padding: 10px 14px; text-decoration: none; font-size: .82rem; font-weight: 750; transition: background .2s, transform .2s; }
-    .nav-cta:hover { background: #8479ec; }
+    .nav-cta { color: #fff; background: linear-gradient(135deg, #ff6e9d, #8468ed); border-radius: 10px; padding: 10px 14px; text-decoration: none; font-size: .82rem; font-weight: 750; box-shadow: 0 7px 18px rgba(222, 104, 174, .22); transition: background .2s, transform .2s; }
+    .nav-cta:hover { background: linear-gradient(135deg, #ef5c91, #7054dd); }
     header { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 34px; }
-    .eyebrow { color: #8277e8; font-size: .75rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; margin: 0 0 10px; }
-    h1 { font-size: clamp(2.4rem, 7vw, 4.8rem); letter-spacing: -.075em; line-height: .9; margin: 0; }
-    .intro { max-width: 300px; color: #777b85; line-height: 1.55; margin: 0; }
+    .eyebrow { color: #ed6397; font-size: .75rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; margin: 0 0 10px; }
+    h1 { font-size: clamp(2.4rem, 7vw, 4.8rem); letter-spacing: -.075em; line-height: .9; margin: 0; color: #30264b; }
+    h1 em { font-style: normal; background: linear-gradient(100deg, #ef669d 10%, #8369e9 75%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .intro { max-width: 300px; color: #756f8c; line-height: 1.55; margin: 0; }
     .layout { display: grid; grid-template-columns: 1.6fr .8fr; gap: 22px; align-items: start; }
-    .card { background: rgba(255,255,255,.85); border: 1px solid rgba(35, 38, 48, .08); border-radius: 24px; box-shadow: 0 18px 50px rgba(40, 39, 49, .07); padding: 24px; animation: cardIn .7s .12s cubic-bezier(.2,.8,.2,1) both; }
+    .card { background: rgba(255,255,255,.78); border: 1px solid rgba(255,255,255,.95); border-radius: 24px; box-shadow: 0 18px 50px rgba(91, 68, 151, .12); backdrop-filter: blur(14px); padding: 24px; animation: cardIn .7s .12s cubic-bezier(.2,.8,.2,1) both; }
     .side { animation-delay: .2s; }
     .composer { display: flex; gap: 10px; margin-bottom: 22px; }
-    input { border: 1px solid #e3e2df; background: #fafaf9; border-radius: 12px; color: inherit; font: inherit; outline: none; }
-    input:focus { border-color: #8479ec; box-shadow: 0 0 0 4px rgba(132,121,236,.13); }
+    input { border: 1px solid #e6def5; background: rgba(255,255,255,.8); border-radius: 12px; color: inherit; font: inherit; outline: none; }
+    input:focus { border-color: #9a7cf2; box-shadow: 0 0 0 4px rgba(154,124,242,.15); }
     #taskInput { flex: 1; min-width: 0; padding: 14px 16px; }
     button { border: 0; border-radius: 12px; cursor: pointer; font: inherit; font-weight: 750; transition: transform .18s, background .18s; }
     button:active { transform: scale(.97); }
-    .add { background: #292735; color: #fff; padding: 0 20px; background-image: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.15) 50%, transparent 65%); background-size: 250% 100%; }
+    .add { background: linear-gradient(135deg, #ff6d9c, #8368ed); color: #fff; padding: 0 20px; background-image: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.25) 50%, transparent 65%); background-size: 250% 100%; box-shadow: 0 8px 18px rgba(217, 103, 177, .2); }
     .add:hover { animation: shimmer .8s ease; }
-    .add:hover { background: #8479ec; }
+    .add:hover { background-color: #8368ed; }
     .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 17px; border-bottom: 1px solid #eeece8; }
     .filters { display: flex; gap: 5px; flex-wrap: wrap; }
     .filter { background: transparent; color: #898b93; padding: 7px 10px; font-size: .88rem; }
-    .filter.active { color: #6559d1; background: #eeecff; }
-    .clear { background: transparent; color: #a07373; font-size: .83rem; padding: 7px; }
+    .filter.active { color: #674bd0; background: #eee9ff; }
+    .clear { background: transparent; color: #d05e84; font-size: .83rem; padding: 7px; }
     ul { list-style: none; padding: 0; margin: 4px 0 0; }
     .task { display: flex; align-items: center; gap: 13px; min-height: 62px; border-bottom: 1px solid #f0efec; animation: taskIn .35s cubic-bezier(.2,.8,.2,1) both; transition: background .2s, padding .2s; }
     .task:hover { background: rgba(238,236,255,.38); padding-left: 7px; padding-right: 7px; border-radius: 10px; }
     .task.removing { animation: taskOut .24s ease forwards; overflow: hidden; }
     .task:last-child { border-bottom: 0; }
-    .check { width: 21px; height: 21px; flex: 0 0 21px; border: 1.5px solid #c9c6d8; border-radius: 50%; background: transparent; padding: 0; }
-    .task.done .check { background: #8479ec; border-color: #8479ec; position: relative; animation: checkPop .35s cubic-bezier(.2,.8,.2,1); }
+    .check { width: 21px; height: 21px; flex: 0 0 21px; border: 1.5px solid #c9bce6; border-radius: 50%; background: #fff; padding: 0; }
+    .task.done .check { background: linear-gradient(135deg, #ff72a3, #8067ed); border-color: transparent; position: relative; animation: checkPop .35s cubic-bezier(.2,.8,.2,1); }
     .task.done .check::after { content: "✓"; color: white; font-size: 13px; position: absolute; inset: 0; line-height: 19px; }
     .task-text { flex: 1; overflow-wrap: anywhere; }
     .task.done .task-text { color: #a0a0a5; text-decoration: line-through; }
@@ -61,10 +62,10 @@
     .empty { color: #a4a4aa; text-align: center; padding: 40px 10px; }
     .side h2 { font-size: 1rem; margin: 0 0 20px; }
     .progress-label { display: flex; justify-content: space-between; color: #85858d; font-size: .84rem; margin-bottom: 9px; }
-    .progress-track { height: 9px; border-radius: 99px; background: #eceaf8; overflow: hidden; }
-    #progressBar { width: 0%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #8479ec, #b49df2); transition: width .3s ease; }
+    .progress-track { height: 9px; border-radius: 99px; background: #eee9fb; overflow: hidden; }
+    #progressBar { width: 0%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #ff75a5, #a16df0, #68c8ee); transition: width .3s ease; }
     .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 25px; }
-    .stat { background: #f7f6fb; border-radius: 14px; padding: 14px; }
+    .stat { background: linear-gradient(135deg, #fff1f6, #f2efff); border-radius: 14px; padding: 14px; }
     .stat strong { display: block; font-size: 1.5rem; letter-spacing: -.04em; }
     .stat span { color: #8c8b94; font-size: .78rem; }
     .tip { color: #86858c; font-size: .83rem; line-height: 1.55; margin: 27px 0 0; }
